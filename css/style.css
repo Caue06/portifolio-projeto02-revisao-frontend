@@ -1,0 +1,122 @@
+    /* 1. Reset CSS e Estilos Globais*/
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+    /*Definição das variaveis globais*/
+
+:root{
+    --cor-fundo: #f0f2f5;
+    --cor-branco: #ffffff;
+    --cor-texto-primario: #1c1e21;
+    --cor-texto-secundario: #606760;
+    --cor-borda: #dcdfe3;
+    --cor-acento: #007bff;
+}
+
+body{
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    background-color: var(--cor-fundo);
+
+    /*1. Centralizando o componente na pagina para a visualização */
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+}
+
+    /*2. Estilos do Elemento Principal: .card */
+
+.card{
+    background-color: var(--cor-branco);
+    border-radius: 16px;
+    box-shadow:  0 8px 24px rgba(0, 0, 0, 0.1);
+    width: 320px;
+
+    /* Aqui que começa a mágica da transformação */
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    
+    overflow: hidden;
+    text-align: center;
+}
+
+    /*3. Efeito de hover no card*/
+
+.card:hover{
+    transform: translateY(-10px); /*Movimenta o card para cima em 10px*/
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.2);
+}
+
+    /*4. Estilos da Imagem do Card*/
+
+.card_image-container{
+    width: 100%;
+    height: 200px; /*Altura fixa para o container da imagem*/
+}
+
+.card_image{
+    width: 100%;
+    height: 200px;
+    object-fit: cover; /*Cobre todo o container mantendo a proporção/ Garante qua a imagem cubra o espaço sem distorcer*/
+}
+
+    /*5. Estilos do Titulo do Card(Nome, Titulo e Social)*/
+
+.card_info{
+    padding: 24px;
+}
+
+.card_name{
+    font-size: 1.5rem;/* = 24px*/
+    color: var(--cor-texto-primario);
+    margin-bottom: 8px;
+}
+
+.card_title {
+    font-size: 1.0rem; /*1rem = 16px*/
+    color: var(--cor-texto-secundario);
+    margin-bottom: 16px;
+}
+
+    /*6. Estilizar os icones das Redes Socias utilizando Flexbox*/
+
+.card_social{
+    display: flex; /*Ativa o flexbox*/
+    justify-content: center; /*Centraliza os itens no eixo principal (horizontal)*/
+    gap: 16px; /*Espaçamento entre os icones sociais*/
+}
+
+    /*7. Estilo dos icones sociais utilizando o flexbox*/
+
+.card_social a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    color: var(--cor-acento);
+    border: 2px solid var(--cor-acento);
+    border-radius: 50%;
+    font-size: 1.5rem;/*= 24px*/
+    text-decoration: none;
+    font-weight: bold;
+    transition: background-color 0.3s ease, color 0.3 ease; /*Transição suave para a cor ao passar o mouse*/
+}
+
+.card_social a:hover{
+    background-color: var(--cor-acento);
+    color: var(--cor-branco);
+    border-color: var(--cor-acento);
+}
+
+    /*8. Design responsivo (Primeira Media Query)*/
+
+@media(max-width:400px){
+    .card{
+        width: 90%;/*O card ocupara 90% da largura da tela*/
+    }
+}
+
